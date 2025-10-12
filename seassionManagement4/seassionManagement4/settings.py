@@ -31,7 +31,9 @@ ALLOWED_HOSTS = [
     'be90d2c2-237a-45db-b6c5-ff4df0c9a63d-00-7d8q47wpi0jj.pike.replit.dev'
 ]
 
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://be90d2c2-237a-45db-b6c5-ff4df0c9a63d-00-7d8q47wpi0jj.pike.replit.dev"
+]
 # Application definition
 
 INSTALLED_APPS = [

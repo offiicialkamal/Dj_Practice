@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .forms import addItms
+from testapp.forms import addItms
 
 # Create your views here.
 def home_page(req):
@@ -9,8 +9,12 @@ def add_items(req):
     form = addItms()
     resp = render(req, 'testapp/add_items.html',context={"form": form})
     if req.method == "POST":
-        form = addItms(req.POST)
+        form = addItms(req.form)
         if form.is_valid():
+            name = form.cleaned_data['name']
+            price = form.cleaned_data['price']    
+            resp.set_cookie(name, price)
+    return resp
             
 
 def show_items(req):
