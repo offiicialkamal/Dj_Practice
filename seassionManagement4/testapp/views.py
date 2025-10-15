@@ -9,7 +9,9 @@ def add_items(req):
     form = addItms()
     resp = render(req, 'testapp/add_items.html',context={"form": form})
     if req.method == "POST":
-        form = addItms(req.form)
+        for n in req:
+            print(n)
+        form = addItms(req.POST)
         if form.is_valid():
             name = form.cleaned_data['name']
             price = form.cleaned_data['price']    
